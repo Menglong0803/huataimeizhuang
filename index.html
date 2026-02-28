@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>美妆电商 · 年度渠道看板</title>
+    <!-- 使用 Inter 字体, 干净现代 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+    <!-- Fontawesome 6 (免费图标) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background: #f4f6fb;
+            font-family: 'Inter', sans-serif;
+            padding: 32px 24px;
+            color: #1e293b;
+        }
+        .dashboard {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        /* 上半部分: 汇总卡片 */
+        .summary-section {
+            background: white;
+            border-radius: 28px;
+            padding: 28px 32px;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.02);
+            margin-bottom: 32px;
+        }
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            letter-spacing: -0.01em;
+        }
+        .section-title i {
+            color: #3b82f6;
+            font-size: 22px;
+        }
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+        .platform-card {
+            background: #f8fafd;
+            border-radius: 24px;
+            padding: 20px 22px;
+            transition: all 0.2s;
+            border: 1px solid #eef2f6;
+        }
+        .platform-card:hover {
+            border-color: #cbd5e1;
+            background: #ffffff;
+        }
+        .platform-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+        .platform-name {
+            font-weight: 600;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .platform-name i {
+            font-size: 20px;
+            width: 28px;
+            color: #3b82f6;
+        }
+        .total-badge {
+            background: #e6edf5;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #334155;
+        }
+        .revenue-number {
+            font-size: 32px;
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 8px;
+            letter-spacing: -0.02em;
+        }
+        .revenue-detail {
+            display: flex;
+            gap: 24px;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        .revenue-detail-item span:first-child {
+            color: #64748b;
+            display: block;
+            margin-bottom: 4px;
+            font-weight: 400;
+        }
+        .revenue-detail-item strong {
+            font-weight: 600;
+            color: #0f172a;
+            font-size: 16px;
+        }
+        .yoy-badge {
+            font-size: 13px;
+            font-weight: 500;
+            background: white;
+            border-radius: 30px;
+            padding: 2px 10px;
+            display: inline-block;
+            margin-left: 8px;
+            border: 1px solid #e2e8f0;
+        }
+        .yoy-badge.negative {
+            color: #b91c1c;
+            background: #fee2e2;
+            border-color: #fecaca;
+        }
+        .yoy-badge.positive {
+            color: #166534;
+            background: #dcfce7;
+            border-color: #bbf7d0;
+        }
+
+        /* 下半部分：渠道详情 + 下拉菜单 */
+        .detail-section {
+            background: white;
+            border-radius: 28px;
+            padding: 28px 32px 36px;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.03);
+        }
+        .selector-bar {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+            background: #f9f9fc;
+            padding: 12px 20px;
+            border-radius: 60px;
+            border: 1px solid #e9edf2;
+        }
+        .selector-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            color: #334155;
+        }
+        .channel-dropdown {
+            position: relative;
+            min-width: 220px;
+        }
+        select {
+            appearance: none;
+            background: white;
+            border: 1px solid #d1d9e6;
+            border-radius: 40px;
+            padding: 12px 44px 12px 22px;
+            font-size: 15px;
+            font-weight: 500;
+            font-family: 'Inter', sans-serif;
+            color: #0b1e33;
+            width: 100%;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+            transition: 0.15s;
+        }
+        select:hover, select:focus {
+            border-color: #3b82f6;
+            outline: none;
+        }
+        .dropdown-icon {
+            position: absolute;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+            color: #5f6c80;
+            font-size: 16px;
+        }
+        .quick-stats {
+            display: flex;
+            gap: 28px;
+            margin-left: auto;
+            font-size: 14px;
+        }
+        .quick-stat-item {
+            background: white;
+            border-radius: 32px;
+            padding: 6px 18px;
+            border: 1px solid #e0e7ef;
+            font-weight: 500;
+        }
+
+        /* 板块营收卡片 & 品牌表 */
+        .sub-sector-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+            margin-bottom: 36px;
+        }
+        .sector-card {
+            background: #f7f9fc;
+            border-radius: 24px;
+            padding: 22px;
+            border: 1px solid #eef2f8;
+        }
+        .sector-title {
+            font-size: 16px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            color: #475569;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .sector-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            border-bottom: 1px dashed #dce3ec;
+            padding: 12px 0;
+        }
+        .sector-row:last-of-type {
+            border-bottom: none;
+        }
+        .sector-label {
+            font-weight: 500;
+            color: #1e2a3d;
+        }
+        .sector-value {
+            font-weight: 600;
+            font-size: 20px;
+        }
+        .sector-sub {
+            font-size: 14px;
+            color: #5f6c86;
+            margin-top: 4px;
+            display: flex;
+            gap: 16px;
+        }
+        .yoy-sub {
+            font-weight: 500;
+        }
+
+        .brand-table-wrapper {
+            margin-top: 24px;
+            overflow-x: auto;
+            border-radius: 20px;
+            border: 1px solid #ecf1f7;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            min-width: 600px;
+        }
+        th {
+            background: #f0f4fa;
+            font-weight: 600;
+            color: #2c3e5a;
+            padding: 16px 12px;
+            text-align: left;
+            font-size: 13px;
+        }
+        td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #e9edf3;
+            background: white;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        .brand-rank {
+            font-weight: 600;
+            color: #3b4a62;
+            width: 50px;
+        }
+        .brand-name {
+            font-weight: 600;
+            color: #0b263b;
+        }
+        .sales-number {
+            font-weight: 600;
+            color: #1e3a5f;
+        }
+        .yoy-cell {
+            font-weight: 500;
+        }
+        .yoy-cell.positive {
+            color: #0d7c3f;
+        }
+        .yoy-cell.negative {
+            color: #b91c1c;
+        }
+        .subnote {
+            font-size: 12px;
+            color: #6f7d98;
+            margin-top: 10px;
+            text-align: right;
+            font-style: italic;
+        }
+        .icon-grey {
+            color: #7e8aa2;
+            margin-right: 4px;
+        }
+        .separator-dot {
+            width: 4px; height: 4px; background: #a0b3cc; border-radius: 50%; display: inline-block; margin: 0 8px;
+        }
+        footer {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 13px;
+            color: #8b9ab5;
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <!-- 上半部分：汇总营收 (淘系/抖音/京东/快手) -->
+    <div class="summary-section">
+        <div class="section-title">
+            <i class="fas fa-chart-pie"></i> <span>2024年 渠道总营收（亿元）</span>
+        </div>
+        <div class="summary-grid">
+            <!-- 淘系 -->
+            <div class="platform-card">
+                <div class="platform-header">
+                    <span class="platform-name"><i class="fas fa-tag"></i>淘系</span>
+                    <span class="total-badge">护肤+彩妆</span>
+                </div>
+                <div class="revenue-number">2,058.88</div>
+                <div class="revenue-detail">
+                    <div class="revenue-detail-item"><span>护肤</span> <strong>1,479.15</strong> <span class="yoy-badge negative">-2.9%</span></div>
+                    <div class="revenue-detail-item"><span>彩妆</span> <strong>579.73</strong> <span class="yoy-badge negative">-4.9%</span></div>
+                </div>
+                <div style="margin-top: 12px; font-size:13px; color:#617388;"><i class="fa-regular fa-calendar icon-grey"></i> 整体yoy -3.48% </div>
+            </div>
+            <!-- 抖音 -->
+            <div class="platform-card">
+                <div class="platform-header">
+                    <span class="platform-name"><i class="fas fa-music"></i>抖音</span>
+                    <span class="total-badge">护肤+彩妆</span>
+                </div>
+                <div class="revenue-number">2,049.43</div>  <!-- 1412.26+637.17 -->
+                <div class="revenue-detail">
+                    <div class="revenue-detail-item"><span>护肤</span> <strong>1,412.26</strong> <span class="yoy-badge positive">+29.1%</span></div>
+                    <div class="revenue-detail-item"><span>彩妆</span> <strong>637.17</strong> <span class="yoy-badge positive">+26.7%</span></div>
+                </div>
+                <div style="margin-top: 12px; font-size:13px; color:#617388;"><i class="fa-regular fa-clock icon-grey"></i> 整体yoy +28.3%</div>
+            </div>
+            <!-- 京东 -->
+            <div class="platform-card">
+                <div class="platform-header">
+                    <span class="platform-name"><i class="fas fa-shopping-bag"></i>京东</span>
+                    <span class="total-badge">美妆+个护</span>
+                </div>
+                <div class="revenue-number">472.00</div>  <!-- 合计 472 (含个护) -->
+                <div class="revenue-detail">
+                    <div class="revenue-detail-item"><span>护肤</span> <strong>280.36</strong> <span class="yoy-badge positive">+20.5%</span></div>
+                    <div class="revenue-detail-item"><span>彩妆</span> <strong>58.49</strong> <span class="yoy-badge negative">-8.9%</span></div>
+                </div>
+                <div style="margin-top: 8px; display: flex; gap: 12px; font-size:13px; color:#495b78;"><span><i class="fa-regular fa-circle icon-grey"></i> 个护 133.15 (+175.5%)</span> <span class="separator-dot"></span> <span>美妆合计 338.85</span></div>
+            </div>
+            <!-- 快手 -->
+            <div class="platform-card">
+                <div class="platform-header">
+                    <span class="platform-name"><i class="fas fa-camera"></i>快手</span>
+                    <span class="total-badge">美妆+个护</span>
+                </div>
+                <div class="revenue-number">151.34</div>  <!-- 110.54+17.78+23.02 -->
+                <div class="revenue-detail">
+                    <div class="revenue-detail-item"><span>护肤</span> <strong>110.54</strong> <span class="yoy-badge negative">-15.7%</span></div>
+                    <div class="revenue-detail-item"><span>彩妆</span> <strong>17.78</strong> <span class="yoy-badge negative">-17.9%</span></div>
+                </div>
+                <div style="margin-top: 8px; font-size:13px; color:#617388;"><span><i class="fa-regular fa-hand"></i> 个护 23.02 (-53.6%)</span> <span class="separator-dot"></span> <span>美妆合计 128.32</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 下半部分：下拉菜单 + 分板块品牌排名 -->
+    <div class="detail-section">
+        <div class="selector-bar">
+            <div class="selector-label"><i class="fas fa-store-alt"></i> 选择渠道：</div>
+            <div class="channel-dropdown">
+                <select id="channelSelect">
+                    <option value="taoxi" selected>淘系 (天猫/淘宝)</option>
+                    <option value="douyin">抖音</option>
+                    <option value="jd">京东</option>
+                    <option value="kuaishou">快手</option>
+                </select>
+                <i class="fas fa-chevron-down dropdown-icon"></i>
+            </div>
+            <div class="quick-stats">
+                <span class="quick-stat-item" id="selectedPlatformDisplay"><i class="fa-regular fa-star" style="color:#f59e0b;"></i> 淘系 · 2024</span>
+            </div>
+        </div>
+
+        <!-- 动态切换内容区域 (分板块营收 + 品牌排名) 使用js填充 -->
+        <div id="dynamicContent">
+            <!-- 初始为淘系内容 (通过js生成, 但为了方便直接写一个默认占位, 稍后会被js替换) -->
+        </div>
+        <div class="subnote">
+            <i class="fa-regular fa-lightbulb"></i> 销售额(亿元)，同比(yoy) 红跌绿涨。品牌排名基于该渠道护肤/彩妆TOP20。
+        </div>
+    </div>
+    <footer>数据来源：炼丹炉 · 青眼 · 综合年度报告</footer>
+</div>
+
+<script>
+    (function() {
+        // ---------- 原始数据对象 (完全基于excel内容) ----------
+        const channelData = {
+            taoxi: {
+                name: '淘系',
+                sectors: {
+                   护肤: { sales: 1479.15, yoy: -0.029, detail: '销售额1479.15亿' },
+                   彩妆: { sales: 579.73, yoy: -0.0491, detail: '' }
+                },
+                // 护肤+彩妆总览
+                total: 2058.88,
+                totalYoy: -0.034817,
+                // 护肤品牌top20 (只取前8显示, 表格可展示更多, 这里保留完整)
+                skinBrands: [
+                    { rank:1, brand:'珀莱雅', sales:73.69, yoy:0.2689, salesVol:'3789.77万件', yoyVol:0.1706, avgPrice:194.4, yoyAvg:-0.04533 },
+                    { rank:2, brand:'欧莱雅', sales:60.36, yoy:-0.0198, salesVol:'3733.68万件', yoyVol:0.1072, avgPrice:161.7, yoyAvg: -0.04533 }, 
+                    { rank:3, brand:'兰蔻', sales:55.39, yoy:-0.0858, salesVol:'1394.4万件', yoyVol:-0.1318, avgPrice:397.2, yoyAvg:0.0185 },
+                    { rank:4, brand:'海蓝之谜', sales:49.80, yoy:0.1227, salesVol:'552.58万件', yoyVol:0.0549, avgPrice:901.2, yoyAvg:0.01854 }, 
+                    { rank:5, brand:'雅诗兰黛', sales:50.56, yoy:-0.0964, salesVol:'944.32万件', yoyVol:-0.2959, avgPrice:535.5, yoyAvg:0.028? '—':'-' },
+                    { rank:6, brand:'赫莲娜', sales:37.85, yoy:0.1464, salesVol:'312.26万件', yoyVol:-0.0612, avgPrice:1212.0, yoyAvg:'—' },
+                    { rank:7, brand:'SK-II', sales:37.70, yoy:0.1735, salesVol:'391.18万件', yoyVol:-0.0661, avgPrice:963.6, yoyAvg:'—' },
+                    { rank:8, brand:'修丽可', sales:34.77, yoy:0.2309, salesVol:'708.07万件', yoyVol:0.2194, avgPrice:491.0, yoyAvg:'—' },
+                    { rank:9, brand:'Olay', sales:33.77, yoy:-0.1002, salesVol:'1676.21万件', yoyVol:0.0215, avgPrice:201.4, yoyAvg:'—' },
+                    { rank:10, brand:'娇韵诗', sales:32.37, yoy:0.2076, salesVol:'572.24万件', yoyVol:-0.0005, avgPrice:565.6, yoyAvg:'—' },
+                    { rank:11, brand:'薇诺娜', sales:30.12, yoy:0.025, salesVol:'2619.99万件', yoyVol:0.1514, avgPrice:115.0, yoyAvg:'—' },
+                    { rank:12, brand:'科颜氏', sales:24.75, yoy:0.3254, salesVol:'1082万件', yoyVol:0.1545, avgPrice:228.8, yoyAvg:'—' },
+                    { rank:13, brand:'资生堂', sales:24.13, yoy:-0.0889, salesVol:'1001.85万件', yoyVol:-0.1244, avgPrice:240.8, yoyAvg:'—' },
+                    { rank:14, brand:'可复美', sales:19.79, yoy:0.8103, salesVol:'934.95万件', yoyVol:0.5872, avgPrice:211.7, yoyAvg:'—' },
+                    { rank:15, brand:'自然堂', sales:18.37, yoy:0.0399, salesVol:'1522.48万件', yoyVol:0.0506, avgPrice:120.6, yoyAvg:'—' },
+                    { rank:16, brand:'理肤泉', sales:17.70, yoy:0.118, salesVol:'1292.86万件', yoyVol:0.1368, avgPrice:136.9, yoyAvg:'—' },
+                    { rank:17, brand:'后', sales:17.63, yoy:0.2183, salesVol:'568.29万件', yoyVol:-0.2813, avgPrice:310.2, yoyAvg:'—' },
+                    { rank:18, brand:'cpb', sales:14.87, yoy:0.3873, salesVol:'426.68万件', yoyVol:0.5571, avgPrice:348.5, yoyAvg:'—' },
+                    { rank:19, brand:'HBN', sales:13.58, yoy:0.1992, salesVol:'769.47万件', yoyVol:0.5325, avgPrice:176.5, yoyAvg:'—' },
+                    { rank:20, brand:'百雀羚', sales:12.19, yoy:0.0565, salesVol:'1407.19万件', yoyVol:0.0438, avgPrice:86.6, yoyAvg:'—' }
+                ],
+                makeupBrands: [  // 彩妆TOP20 (节选前8，后面折叠但表格用全部)
+                    { rank:1, brand:'YSL', sales:27.24, yoy:0.0099, salesVol:'937.88万件', yoyVol:-0.0705, avgPrice:290.4 },
+                    { rank:2, brand:'香奈儿', sales:16.96, yoy:-0.0147, salesVol:'583.17万件', yoyVol:-0.0089, avgPrice:290.8 },
+                    { rank:3, brand:'cpb', sales:15.24, yoy:0.2628, salesVol:'377.54万件', yoyVol:0.2913, avgPrice:403.6 },
+                    { rank:4, brand:'雅诗兰黛', sales:15.22, yoy:0.1154, salesVol:'912.43万件', yoyVol:0.1309, avgPrice:166.8 },
+                    { rank:5, brand:'迪奥', sales:14.11, yoy:0.0528, salesVol:'584.82万件', yoyVol:-0.0172, avgPrice:241.3 },
+                    { rank:6, brand:'娜斯', sales:13.85, yoy:-0.0741, salesVol:'729.63万件', yoyVol:-0.1041, avgPrice:189.8 },
+                    { rank:7, brand:'彩棠', sales:12.73, yoy:0.5675, salesVol:'1125.27万件', yoyVol:0.7333, avgPrice:113.1 },
+                    { rank:8, brand:'兰蔻', sales:11.94, yoy:-0.1422, salesVol:'570.2万件', yoyVol:-0.2757, avgPrice:209.4 },
+                    { rank:9, brand:'卡姿兰', sales:11.02, yoy:0.1181, salesVol:'1335.64万件', yoyVol:0.1258, avgPrice:82.5 },
+                    { rank:10, brand:'毛戈平', sales:10.72, yoy:0.4576, salesVol:'572.30万件', yoyVol:0.5626, avgPrice:187.3 },
+                    { rank:11, brand:'3ce', sales:10.35, yoy:-0.1683, salesVol:'1016.8万件', yoyVol:-0.0708, avgPrice:101.8 },
+                    { rank:12, brand:'花西子', sales:9.56, yoy:-0.2237, salesVol:'611.89万件', yoyVol:-0.199, avgPrice:156.2 },
+                    { rank:13, brand:'mac', sales:9.23, yoy:-0.283, salesVol:'667.12万件', yoyVol:-0.2433, avgPrice:138.4 },
+                    { rank:14, brand:'阿玛尼', sales:9.13, yoy:-0.2307, salesVol:'414.84万件', yoyVol:-0.2864, avgPrice:220.1 },
+                    { rank:15, brand:'tom ford', sales:8.30, yoy:-0.1572, salesVol:'234.5万件', yoyVol:-0.2421, avgPrice:354.1 },
+                    { rank:16, brand:'欧莱雅', sales:6.74, yoy:0.5597, salesVol:'429.55万件', yoyVol:0.4972, avgPrice:156.9 },
+                    { rank:17, brand:'橘朵', sales:6.73, yoy:-0.0078, salesVol:'1580.11万件', yoyVol:-0.0158, avgPrice:42.6 },
+                    { rank:18, brand:'花知晓', sales:6.09, yoy:1.664, salesVol:'621.01万件', yoyVol:1.0241, avgPrice:98.1 },
+                    { rank:19, brand:'尔木萄', sales:6.09, yoy:0.0149, salesVol:'1963.65万件', yoyVol:0.0396, avgPrice:31.0 },
+                    { rank:20, brand:'植村秀', sales:5.66, yoy:-0.0711, salesVol:'450.59万件', yoyVol:0.0228, avgPrice:125.6 }
+                ]
+            },
+            douyin: {
+                name: '抖音',
+                sectors: {
+                   护肤: { sales: 1412.26, yoy: 0.2907 },
+                   彩妆: { sales: 637.17, yoy: 0.2667 }
+                },
+                total: 2049.43,
+                totalYoy: 0.28314,
+                skinBrands: [  // 抖音护肤TOP20 (依据excel)
+                    {rank:1, brand:'韩束', sales:66.88, yoy:1.0064},
+                    {rank:2, brand:'珀莱雅', sales:37.01, yoy:0.6346},
+                    {rank:3, brand:'欧莱雅', sales:28.22, yoy:0.2037},
+                    {rank:4, brand:'雅诗兰黛', sales:24.02, yoy:0.2803},
+                    {rank:5, brand:'赫莲娜', sales:22.10, yoy:0.3295},
+                    {rank:6, brand:'海蓝之谜', sales:20.88, yoy:0.1565},
+                    {rank:7, brand:'谷雨', sales:19.72, yoy:0.6452},
+                    {rank:8, brand:'自然堂', sales:19.11, yoy:1.102},
+                    {rank:9, brand:'可复美', sales:18.01, yoy:1.0},
+                    {rank:10, brand:'欧诗漫', sales:17.54, yoy:0.4883},
+                    {rank:11, brand:'兰蔻', sales:16.67, yoy:0.1286},
+                    {rank:12, brand:'娇润泉', sales:14.94, yoy:0.275},
+                    {rank:13, brand:'后', sales:14.93, yoy:0.4107},
+                    {rank:14, brand:'Olay', sales:13.32, yoy:0.351},
+                    {rank:15, brand:'SK-II', sales:13.15, yoy:-0.0041},
+                    {rank:16, brand:'HBN', sales:13.07, yoy:0.286},
+                    {rank:17, brand:'丸美', sales:13.02, yoy:0.6685},
+                    {rank:18, brand:'DC EXPORT', sales:12.49, yoy:1.4347},
+                    {rank:19, brand:'薇诺娜', sales:11.40, yoy:0.2852},
+                    {rank:20, brand:'娇韵诗', sales:10.05, yoy:0.7439}
+                ],
+                makeupBrands: []  // 抖音彩妆top20未提供详细，但保留空数组，显示提示
+            },
+            jd: {
+                name: '京东',
+                sectors: {
+                   护肤: { sales: 280.36, yoy: 0.205 },
+                   彩妆: { sales: 58.49, yoy: -0.089 },
+                   个护: { sales: 133.15, yoy: 1.7552 }
+                },
+                total: 472.0,
+                skinBrands: [  // 京东护肤TOP20
+                    {rank:1, brand:'兰蔻', sales:22.61, yoy:0.168},
+                    {rank:2, brand:'SK-II', sales:20.72, yoy:-0.0078},
+                    {rank:3, brand:'雅诗兰黛', sales:18.21, yoy:0.1386},
+                    {rank:4, brand:'欧莱雅', sales:16.86, yoy:0.2722},
+                    {rank:5, brand:'珀莱雅', sales:15.24, yoy:0.557},
+                    {rank:6, brand:'Olay', sales:12.73, yoy:0.1906},
+                    {rank:7, brand:'海蓝之谜', sales:10.94, yoy:0.2078},
+                    {rank:8, brand:'赫莲娜', sales:9.64, yoy:0.3495},
+                    {rank:9, brand:'资生堂', sales:7.72, yoy:0.2937},
+                    {rank:10, brand:'修丽可', sales:7.13, yoy:1.489},
+                    {rank:11, brand:'科颜氏', sales:6.77, yoy:0.2234},
+                    {rank:12, brand:'薇诺娜', sales:6.43, yoy:0.4094},
+                    {rank:13, brand:'后', sales:6.36, yoy:0.0724},
+                    {rank:14, brand:'自然堂', sales:6.10, yoy:0.1753},
+                    {rank:15, brand:'韩束', sales:6.05, yoy:1.6653},
+                    {rank:16, brand:'娇韵诗', sales:5.91, yoy:0.4487},
+                    {rank:17, brand:'百雀羚', sales:4.59, yoy:0.224},
+                    {rank:18, brand:'理肤泉', sales:4.13, yoy:0.6957},
+                    {rank:19, brand:'HBN', sales:3.35, yoy:1.0708},
+                    {rank:20, brand:'谷雨', sales:3.33, yoy:0.5465}
+                ],
+                makeupBrands: []   // 京东彩妆top20未提供
+            },
+            kuaishou: {
+                name: '快手',
+                sectors: {
+                   护肤: { sales: 110.54, yoy: -0.1574 },
+                   彩妆: { sales: 17.78, yoy: -0.1792 },
+                   个护: { sales: 23.02, yoy: -0.5358 }
+                },
+                total: 151.34,
+                skinBrands: [],   // 未提供具体品牌排名
+                makeupBrands: []
+            }
+        };
+
+        const dynamicDiv = document.getElementById('dynamicContent');
+        const selectEl = document.getElementById('channelSelect');
+        const platformDisplaySpan = document.getElementById('selectedPlatformDisplay');
+
+        function renderChannel(channelKey) {
+            const data = channelData[channelKey];
+            if (!data) return;
+
+            platformDisplaySpan.innerHTML = `<i class="fa-regular fa-star" style="color:#f59e0b;"></i> ${data.name} · 2024`;
+
+            // 构建下半部分HTML
+            let html = `
+                <div class="sub-sector-grid">
+                    <!-- 护肤板块 -->
+                    <div class="sector-card">
+                        <div class="sector-title"><i class="fas fa-leaf" style="color:#16a34a;"></i> 护肤板块</div>
+                        <div class="sector-row">
+                            <span class="sector-label">销售额（亿元）</span>
+                            <span class="sector-value">${data.sectors.护肤.sales.toFixed(2)}</span>
+                        </div>
+                        <div class="sector-sub">
+                            <span>同比 <span class="${data.sectors.护肤.yoy >=0 ? 'positive' : 'negative'}">${(data.sectors.护肤.yoy*100).toFixed(2)}%</span></span>
+                        </div>
+                        <!-- 抖音子类目可选择性展示，但不强制 -->
+            `;
+            if (channelKey === 'douyin') {
+                html += `<div style="margin-top: 10px; background:#eef3f9; padding:10px; border-radius:16px; font-size:13px;">
+                    <span>精华: 250.81亿 (+41.2%)</span> · <span>乳液面霜: 220.91亿 (+11.8%)</span><br>
+                    <span>面部彩妆: 305.47亿 (+38.2%)</span> · <span>唇部彩妆: 98.01亿 (+40.2%)</span>
+                </div>`;
+            }
+            if (data.sectors.个护) {
+                html += `<div style="margin-top: 12px;"><span>个护: ${data.sectors.个护.sales}亿元 (yoy ${(data.sectors.个护.yoy*100).toFixed(2)}%)</span></div>`;
+            }
+            html += `</div>`;
+
+            // 彩妆板块
+            html += `<div class="sector-card"><div class="sector-title"><i class="fas fa-magic" style="color:#a855f7;"></i> 彩妆板块</div>`;
+            if (data.sectors.彩妆) {
+                html += `<div class="sector-row"><span class="sector-label">销售额（亿元）</span><span class="sector-value">${data.sectors.彩妆.sales.toFixed(2)}</span></div>
+                         <div class="sector-sub">同比 <span class="${data.sectors.彩妆.yoy >=0 ? 'positive' : 'negative'}">${(data.sectors.彩妆.yoy*100).toFixed(2)}%</span></div>`;
+            } else {
+                html += `<div class="sector-row">彩妆数据未单独列出</div>`;
+            }
+            html += `</div></div>`;  // 关闭grid
+
+            // 品牌排名区域 (护肤品牌)
+            html += `<div style="margin-top: 28px;"><h4 style="font-weight: 600; margin-bottom: 14px;"><i class="fas fa-ranking-star"></i> 护肤品牌 TOP20 (销售额亿元 · yoy)</h4>`;
+            if (data.skinBrands && data.skinBrands.length > 0) {
+                html += `<div class="brand-table-wrapper"><table><thead><tr><th>排名</th><th>品牌</th><th>销售额(亿)</th><th>同比</th>`;
+                if (channelKey === 'taoxi') html += `<th>销量(万件)</th><th>均价(元)</th>`;
+                html += `</tr></thead><tbody>`;
+                data.skinBrands.slice(0,10).forEach(b => { // 显示前十行保持简洁
+                    html += `<tr><td class="brand-rank">${b.rank}</td><td class="brand-name">${b.brand}</td>
+                        <td class="sales-number">${b.sales.toFixed(2)}</td>
+                        <td class="yoy-cell ${b.yoy >=0 ? 'positive' : 'negative'}">${(b.yoy*100).toFixed(2)}%</td>`;
+                    if (channelKey === 'taoxi') html += `<td>${b.salesVol || '—'}</td><td>${b.avgPrice?.toFixed(1) || '—'}</td>`;
+                    html += `</tr>`;
+                });
+                if (data.skinBrands.length > 10) html += `<tr><td colspan="6" style="text-align:center; color:#6f7d98; padding:12px;">等共20个品牌，以上为TOP10</td></tr>`;
+                html += `</tbody></table></div>`;
+            } else {
+                html += `<div class="brand-table-wrapper" style="padding:32px; text-align:center; color:#7f8fa4;"><i class="fa-regular fa-rectangle-xmark"></i> 暂无详细护肤品牌排名 (快手/抖音彩妆等未披露)</div>`;
+            }
+
+            // 彩妆品牌 (如果有)
+            if (data.makeupBrands && data.makeupBrands.length > 0) {
+                html += `<div style="margin-top: 32px;"><h4 style="font-weight: 600; margin-bottom: 14px;"><i class="fas fa-paint-brush"></i> 彩妆品牌 TOP20</h4>`;
+                html += `<div class="brand-table-wrapper"><table><thead><tr><th>排名</th><th>品牌</th><th>销售额(亿)</th><th>同比</th>`;
+                if (channelKey === 'taoxi') html += `<th>销量(万件)</th>`;
+                html += `</tr></thead><tbody>`;
+                data.makeupBrands.slice(0,10).forEach(b => {
+                    html += `<tr><td class="brand-rank">${b.rank}</td><td class="brand-name">${b.brand}</td>
+                        <td>${b.sales.toFixed(2)}</td><td class="yoy-cell ${b.yoy >=0 ? 'positive' : 'negative'}">${(b.yoy*100).toFixed(2)}%</td>`;
+                    if (channelKey === 'taoxi') html += `<td>${b.salesVol || '—'}</td>`;
+                    html += `</tr>`;
+                });
+                html += `</tbody></table></div>`;
+            } else if (channelKey === 'douyin' || channelKey === 'jd' || channelKey === 'kuaishou') {
+                html += `<div style="margin-top:24px; background:#f5f7fb; border-radius:18px; padding:18px; color:#45556e;"><i class="fa-regular fa-file-lines"></i> 该渠道彩妆品牌排名未在本期数据中披露。</div>`;
+            }
+
+            dynamicDiv.innerHTML = html;
+        }
+
+        // 监听下拉菜单
+        selectEl.addEventListener('change', (e) => {
+            renderChannel(e.target.value);
+        });
+
+        // 默认淘系
+        renderChannel('taoxi');
+    })();
+</script>
+</body>
+</html>
